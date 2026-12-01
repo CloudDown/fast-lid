@@ -1,7 +1,7 @@
 <h1 align="center">Fast Lid</h1>
 <p align="center">Let AI agents keep working while your laptop lid is closed. An unofficial <a href="https://omarchy.org">Omarchy</a> bar widget.</p>
 
-<p align="center"><img src="preview.png" width="100%" alt="Fast Lid concept illustration showing the enabled state" /></p>
+<p align="center"><img src="preview.webp" width="100%" alt="Fast Lid panel open under the Omarchy bar during a timed hold" /></p>
 
 ## Install
 
