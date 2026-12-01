@@ -15,6 +15,19 @@ The inhibit does not cover explicit sleep or shutdown. It does not prevent a
 critical-battery action. It does not change logind, Hyprland, or other user
 configuration.
 
+When the lid is closed during a hold, Fast Lid turns off Linux keyboard
+backlights (`*:kbd_backlight`) that logind can control and mutes the audio
+outputs currently connected through PipeWire's PulseAudio server. It does not
+touch microphones, volume levels, outputs that were already muted, or outputs
+connected after the lid closed. The built-in screen and lock behavior remain
+under Omarchy's control.
+
+Fast Lid restores the devices it changed on lid open or when the hold ends,
+including on a normal plugin unload. An output that disconnects before
+restoration can only be restored if it is available at a later restore attempt
+during the same hold; otherwise check its mute setting after reconnecting.
+Recovery is best effort: a forcibly killed worker loses its in-memory snapshot.
+
 ## Bar control
 
 - Solid laptop icon: hold enabled.
@@ -45,11 +58,12 @@ omarchy plugin add https://github.com/CloudDown/fast-lid.git --enable
 omarchy plugin remove clouddown.fast-lid
 ```
 
-Fast Lid uses Omarchy's `omarchy-notification-send` helper for failures and systemd's
-`systemd-inhibit`; both are provided by a standard Omarchy installation. It
-does not download software, access the network, or write persistent state.
-Removing the plugin leaves no process, service, configuration change, or
-plugin-owned data behind.
+Fast Lid uses systemd (`systemd-inhibit`, `busctl`), `gdbus`, `pactl`, `jq`,
+Bash and Omarchy's notification helper. It listens for lid events only while
+a hold is active, with no lid polling or extra daemon. It does not download
+software, access the network, or write plugin state to disk. Removing the
+plugin stops its processes and does not leave plugin-owned files or settings
+behind.
 
 ## License
 

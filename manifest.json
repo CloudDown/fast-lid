@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "clouddown.fast-lid",
   "name": "Fast Lid",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "author": "CloudDown",
   "license": "MIT",
-  "description": "Keep AI agents working while your laptop lid is closed. Inhibits lid-close and idle suspend, with timed holds from 15 minutes to 8 hours.",
+  "description": "Keep AI agents working with the laptop closed. Blocks lid-close and idle suspend during a hold, and turns off keyboard backlighting and mutes audio when the lid closes.",
   "kinds": [
     "bar-widget",
     "service"

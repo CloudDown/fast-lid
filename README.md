@@ -22,8 +22,12 @@ slashed laptop means it is off. The hold is shared across bar surfaces. Move the
 pointer away from the icon and panel, or click outside, to close the panel. Only
 failures send a desktop notification.
 
-Fast Lid inhibits lid-close and idle suspend only. Explicit suspend, shutdown,
-and critical-battery actions are not blocked. A closed laptop can get hot and
-drain its battery: keep vents clear and never leave it running closed in a bag.
+While Fast Lid is on, closing the lid turns off supported keyboard backlights
+and mutes connected audio outputs. Opening the lid or ending the hold restores
+what Fast Lid changed. Screen and lock behavior remain managed by Omarchy.
+
+Fast Lid does not block explicit suspend, shutdown, or critical-battery actions.
+A closed laptop can get hot and drain its battery: keep vents clear and never
+leave it running closed in a bag.
 
 <p align="center"><a href="docs/GUIDE.md">Guide</a> · MIT · No network access or external account required.</p>
